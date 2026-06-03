@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gastronomía Mundial</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+
+    <!-- Bootstrap 3 -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap-theme.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+
+    <style>
+        body {
+            background-color: #f5f5f5;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            padding-top: 20px;
+            padding-bottom: 50px;
+        }
+
+        /* Contenedor blanco con tu borde morado original */
+        .container-principal {
+            border-left: 25px solid #a855f7;
+            background-color: #ffffff;
+            padding: 0;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            background-color: #ffffff;
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        .navbar-brand,
+        .navbar-nav>li>a {
+            color: black !important;
+        }
+
+        /* Encabezado Premium con barra de búsqueda */
+        .food-header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #111827, #1f2937);
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .food-header h1 {
+            color: #fbbf24;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .food-header p {
+            color: #9ca3af;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto 25px auto;
+        }
+
+        /* Buscador estilizado */
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 16px;
+            color: #111827;
+            background-color: #ffffff;
+            border: 2px solid #fbbf24;
+            border-radius: 30px;
+            outline: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+            border-color: #f59e0b;
+        }
+
+        /* Tarjetas de Comida del Mundo */
+        .food-card-wrapper {
+            transition: all 0.4s ease;
+        }
+
+        .food-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            border-color: #fbbf24;
+        }
+
+        .food-img-container {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            background-color: #f3f4f6;
+            position: relative;
+        }
+
+        .food-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .food-card:hover .food-img-container img {
+            transform: scale(1.1);
+        }
+
+        .food-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #fbbf24;
+            color: #111827;
+            padding: 6px 12px;
+            font-weight: bold;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .food-info {
+            padding: 22px;
+        }
+
+        .food-info h3 {
+            margin-top: 0;
+            color: #111827;
+            font-weight: 700;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .food-info .origin-country {
+            display: inline-block;
+            text-transform: uppercase;
+            color: #a855f7;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .food-info p {
+            color: #4b5563;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .padding-contenido {
+            padding: 0 30px 30px 30px;
+        }
+
+        /* Mensaje cuando no se encuentra nada */
+        #no-results {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: #6b7280;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container container-principal">
+
+        <!-- NAVBAR SINCRONIZADA -->
+        <nav class="navbar navbar-default">
+            <div class="container-fluid">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="index.html">Inicio</a>
+                </div>
+                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                    <ul class="nav navbar-nav">
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Unidad 1 <span
+                                    class="caret"></span></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="mostrar.html">Mostrar Datos</a></li>
+                                <li><a href="meterdatos.html">Meter Datos</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Unidad 2 <span
+                                    class="caret"></span></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="relaciones01.html">Relaciones 1</a></li>
+                                <li><a href="relaciones02.html">Relaciones 2</a></li>
+                                <li><a href="capturadatosrelacionados.html">Captura de Datos</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Unidad 3 <span
+                                    class="caret"></span></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="../implementa2/pokedexx/pokedex.html">Pokedex</a></li>
+                                <li><a href="../implementa2/mylittepony.html">My Little Pony</a></li>
+                                <li><a href="../implementa2/pokedexx/peliculas.html">Peliculas</a></li>
+                            </ul>
+                        </li>
+                        <li class="active">
+                            <a href="flores.html">Página Final</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ENCABEZADO CON BUSCADOR -->
+        <div class="food-header">
+            <h1>Sabores Globales & Alta Cocina</h1>
+            <p>Explora platillos emblemáticos de la cultura internacional. Filtra al instante usando la barra de abajo.
+            </p>
+
+            <div class="search-container">
+                <input type="text" id="foodSearch" class="search-input"
+                    placeholder="Buscar por platillo, país o ingrediente...">
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE PLATILLOS -->
+        <div class="container-fluid padding-contenido">
+            <div id="no-results">No se encontraron platillos que coincidan con tu búsqueda.</div>
+
+            <div class="row" id="foodGrid">
+
+                <!-- Platillo 1: México -->
+                <div class="col-md-4 col-sm-6 food-card-wrapper">
+                    <div class="food-card">
+                        <div class="food-img-container">
+                            <span class="food-badge">Premium</span>
+                            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80"
+                                alt="Tacos al Pastor">
+                        </div>
+                        <div class="food-info">
+                            <span class="origin-country">México</span>
+                            <h3>Tacos al Pastor Tradicionales</h3>
+                            <p>Finas rebanadas de carne de cerdo marinadas en un delicioso adobo de chiles, jitomate y
+                                achiote, servidas sobre tortillas de maíz con piña, cilantro y cebolla picada.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platillo 2: Japón -->
+                <div class="col-md-4 col-sm-6 food-card-wrapper">
+                    <div class="food-card">
+                        <div class="food-img-container">
+                            <span class="food-badge">Premium</span>
+                            <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80"
+                                alt="Sushi Tradicional">
+                        </div>
+                        <div class="food-info">
+                            <span class="origin-country">Japón</span>
+                            <h3>Tokio Sushi Roll</h3>
+                            <p>Rollos gourmet de arroz sazonado rellenos de mariscos frescos selectos, salmón premium,
+                                aguacate y alga nori, acompañados de jengibre y salsa de soya artesanal.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platillo 3: Italia -->
+                <div class="col-md-4 col-sm-6 food-card-wrapper">
+                    <div class="food-card">
+                        <div class="food-img-container">
+                            <span class="food-badge">Premium</span>
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80"
+                                alt="Pizza Napolitana">
+                        </div>
+                        <div class="food-info">
+                            <span class="origin-country">Italia</span>
+                            <h3>Pizza Napolitana Pro</h3>
+                            <p>Masa artesanal de fermentación lenta, estirada a mano y horneada a la leña, cubierta con
+                                salsa de tomate San Marzano, queso mozzarella fresco, albahaca y aceite de oliva.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platillo 4: Francia -->
+                <div class="col-md-4 col-sm-6 food-card-wrapper">
+                    <div class="food-card">
+                        <div class="food-img-container">
+                            <span class="food-badge">Premium</span>
+                            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80"
+                                alt="Macarons">
+                        </div>
+                        <div class="food-info">
+                            <span class="origin-country">Francia</span>
+                            <h3>Macarons de Alta Repostería</h3>
+                            <p>Galletas tradicionales francesas hechas a base de clara de huevo, almendra molida y
+                                azúcar glass, rellenas de una suave ganache de chocolate, vainilla y frutos rojos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platillo 5: Estados Unidos -->
+                <div class="col-md-4 col-sm-6 food-card-wrapper">
+                    <div class="food-card">
+                        <div class="food-img-container">
+                            <span class="food-badge">Premium</span>
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80"
+                                alt="Hamburguesa Angus">
+                        </div>
+                        <div class="food-info">
+                            <span class="origin-country">Estados Unidos</span>
+                            <h3>Signature Angus Burger</h3>
+                            <p>Carne de res Angus sazonada, queso cheddar derretido, láminas de tocino crujiente,
+                                vegetales frescos y aderezo especial dentro de un suave pan brioche tostado.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platillo 6: India -->
+                <div class="col-md-4 col-sm-6 food-card-wrapper">
+                    <div class="food-card">
+                        <div class="food-img-container">
+                            <span class="food-badge">Premium</span>
+                            <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80"
+                                alt="Butter Chicken">
+                        </div>
+                        <div class="food-info">
+                            <span class="origin-country">India</span>
+                            <h3>Pollo Tikka Masala</h3>
+                            <p>Trozos de pollo marinados en yogur y especias exóticas aromáticas, cocinados al horno
+                                tandoor y bañados en una sedosa salsa cremosa a base de tomate curry.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT DEL BUSCADOR EN TIEMPO REAL -->
+    <script>
+        $(document).ready(function () {
+            $("#foodSearch").on("keyup", function () {
+                var value = $(this).val().toLowerCase();
+                var visibleCards = 0;
+
+                $(".food-card-wrapper").filter(function () {
+                    // Busca dentro del título, el texto y el país de origen
+                    var textMatch = $(this).text().toLowerCase().indexOf(value) > -1;
+                    $(this).toggle(textMatch);
+
+                    if (textMatch) {
+                        visibleCards++;
+                    }
+                });
+
+                // Si no hay resultados muestra el mensaje especial
+                if (visibleCards === 0) {
+                    $("#no-results").fadeIn();
+                } else {
+                    $("#no-results").hide();
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

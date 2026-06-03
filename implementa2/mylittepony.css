@@ -1,0 +1,102 @@
+/* --- FONDO GENERAL --- */
+body {
+    background-color: #faf9c7 !important; /* El beige que querías */
+    font-family: 'Poppins', sans-serif;
+    padding-top: 20px;
+}
+
+/* --- TÍTULO --- */
+h1, .h1 {
+    color: #65079f !important; /* Morado fuerte */
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+/* --- DISEÑO DE LOS CAMPOS (INPUTS) --- */
+.form-control {
+    background-color: #f3e5f5 !important; /* Lila clarito */
+    border: 1px solid #e1bee7 !important;
+    border-radius: 8px !important;
+    color: #4a148c !important;
+    height: 45px !important;
+}
+
+/* Estilo para las etiquetas (Labels) */
+label, b {
+    color: #8e24aa !important;
+    text-transform: uppercase;
+    font-size: 13px;
+    margin-top: 15px;
+    display: block;
+}
+
+/* --- BOTÓN (Si tienes uno abajo) --- */
+.btn-primary, .btn-guardar {
+    background: linear-gradient(135deg, #a569bd 0%, #8e44ad 100%) !important;
+    border: none !important;
+    border-radius: 25px !important;
+    padding: 12px 30px !important;
+    font-weight: bold !important;
+    box-shadow: 0 4px 15px rgba(142, 68, 173, 0.3) !important;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.card-img {
+    width: 100%;
+    height: 200px; /* O el tamaño que prefieras */
+    object-fit: cover; /* Esto evita que se estire feo */
+    border-radius: 10px;
+}
+
+.x-card {
+    width: 300px;
+    background-color: #ffe6f2; /* Un rosa pastel aesthetic */
+    border: 2px solid #ffb3d9;
+    padding: 15px;
+    margin: 10px;
+    display: inline-block;
+    vertical-align: top;
+}
+
+/* Fuente principal para todo el cuerpo */
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* El nombre del Pony (arriba) */
+.card-header {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #ff69b4; /* Rosa fuerte */
+    text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3); /* Sombra suave */
+    text-align: center;
+    padding: 10px;
+}
+
+/* Las etiquetas de "Especie", "Elemento", etc. */
+.stat-label {
+    font-weight: bold;
+    color: #9b59b6; /* Un morado que combina con el rosa */
+    text-transform: capitalize;
+}
+
+/* El texto de la biografía (cursiva) */
+.small em {
+    color: #444;
+    line-height: 1.5;
+    display: block;
+    margin-top: 10px;
+    font-size: 0.95rem;
+}
+
+/* Efecto para el título principal "GALERÍA DE PONIES" */
+h1 {
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #8e44ad;
+    text-shadow: 0 0 10px #e1bee7;
+}
